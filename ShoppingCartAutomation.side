@@ -1,0 +1,947 @@
+{
+  "id": "shopping-cart-automation",
+  "version": "2.0",
+  "name": "ShoppingCartAutomation",
+  "url": "https://www.saucedemo.com/",
+  "tests": [
+    {
+      "id": "t01-valid-login",
+      "name": "TC01 - Valid login",
+      "commands": [
+        {
+          "id": "c001",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c002",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "standard_user"
+        },
+        {
+          "id": "c003",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "secret_sauce"
+        },
+        {
+          "id": "c004",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "t02-invalid-login",
+      "name": "TC02 - Invalid login",
+      "commands": [
+        {
+          "id": "c007",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c008",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "standard_user"
+        },
+        {
+          "id": "c009",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "wrong_password"
+        },
+        {
+          "id": "c010",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c012",
+          "comment": "",
+          "command": "assert element not present",
+          "target": "css=.inventory_list",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "t03-locked-out-login",
+      "name": "TC03 - Locked-out user login",
+      "commands": [
+        {
+          "id": "c013",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c014",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "locked_out_user"
+        },
+        {
+          "id": "c015",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "secret_sauce"
+        },
+        {
+          "id": "c016",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c017",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=[data-test='error']",
+          "targets": [],
+          "value": "Epic sadface: Sorry, this user has been locked out."
+        },
+        {
+          "id": "c018",
+          "comment": "",
+          "command": "assert element not present",
+          "target": "css=.inventory_list",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "t04-product-listing",
+      "name": "TC04 - Product listing verification",
+      "commands": [
+        {
+          "id": "c019",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c020",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "standard_user"
+        },
+        {
+          "id": "c021",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "secret_sauce"
+        },
+        {
+          "id": "c022",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c023",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=.title",
+          "targets": [],
+          "value": "Products"
+        },
+        {
+          "id": "c024",
+          "comment": "",
+          "command": "assert element present",
+          "target": "css=.inventory_item",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "t05-product-price-sorting",
+      "name": "TC05 - Product price sorting",
+      "commands": [
+        {
+          "id": "c025",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c026",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "standard_user"
+        },
+        {
+          "id": "c027",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "secret_sauce"
+        },
+        {
+          "id": "c028",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c029",
+          "comment": "",
+          "command": "select",
+          "target": "css=.product_sort_container",
+          "targets": [],
+          "value": "value=lohi"
+        },
+        {
+          "id": "c030",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=.inventory_item:first-child .inventory_item_name",
+          "targets": [],
+          "value": "Sauce Labs Onesie"
+        },
+        {
+          "id": "c031",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=.inventory_item:first-child .inventory_item_price",
+          "targets": [],
+          "value": "$7.99"
+        },
+        {
+          "id": "c032",
+          "comment": "",
+          "command": "select",
+          "target": "css=.product_sort_container",
+          "targets": [],
+          "value": "value=hilo"
+        },
+        {
+          "id": "c033",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=.inventory_item:first-child .inventory_item_name",
+          "targets": [],
+          "value": "Sauce Labs Fleece Jacket"
+        },
+        {
+          "id": "c034",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=.inventory_item:first-child .inventory_item_price",
+          "targets": [],
+          "value": "$49.99"
+        }
+      ]
+    },
+    {
+      "id": "t06-add-products",
+      "name": "TC06 - Add products to the shopping cart",
+      "commands": [
+        {
+          "id": "c035",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c036",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "standard_user"
+        },
+        {
+          "id": "c037",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "secret_sauce"
+        },
+        {
+          "id": "c038",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c039",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-sauce-labs-backpack",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c040",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-sauce-labs-bike-light",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c041",
+          "comment": "",
+          "command": "click",
+          "target": "css=.shopping_cart_link",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c042",
+          "comment": "",
+          "command": "assert element present",
+          "target": "css=#cart_contents_container .cart_item",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c043",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=.cart_item:nth-child(1) .inventory_item_name",
+          "targets": [],
+          "value": "Sauce Labs Backpack"
+        },
+        {
+          "id": "c044",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=.cart_item:nth-child(2) .inventory_item_name",
+          "targets": [],
+          "value": "Sauce Labs Bike Light"
+        }
+      ]
+    },
+    {
+      "id": "t07-cart-item-count",
+      "name": "TC07 - Verify cart item count",
+      "commands": [
+        {
+          "id": "c045",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c046",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "standard_user"
+        },
+        {
+          "id": "c047",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "secret_sauce"
+        },
+        {
+          "id": "c048",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c049",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-sauce-labs-backpack",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c050",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-sauce-labs-bike-light",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c051",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=.shopping_cart_badge",
+          "targets": [],
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "t08-remove-cart-item",
+      "name": "TC08 - Remove products from the cart",
+      "commands": [
+        {
+          "id": "c052",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c053",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "standard_user"
+        },
+        {
+          "id": "c054",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "secret_sauce"
+        },
+        {
+          "id": "c055",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c056",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-sauce-labs-backpack",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c057",
+          "comment": "",
+          "command": "click",
+          "target": "css=.shopping_cart_link",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c058",
+          "comment": "",
+          "command": "click",
+          "target": "id=remove-sauce-labs-backpack",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c059",
+          "comment": "",
+          "command": "assert element not present",
+          "target": "css=.cart_item",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c060",
+          "comment": "",
+          "command": "assert element not present",
+          "target": "css=.shopping_cart_badge",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "t09-continue-shopping",
+      "name": "TC09 - Continue shopping from the cart",
+      "commands": [
+        {
+          "id": "c061",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c062",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "standard_user"
+        },
+        {
+          "id": "c063",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "secret_sauce"
+        },
+        {
+          "id": "c064",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c065",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-sauce-labs-backpack",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c066",
+          "comment": "",
+          "command": "click",
+          "target": "css=.shopping_cart_link",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c067",
+          "comment": "",
+          "command": "click",
+          "target": "id=continue-shopping",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c068",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=.title",
+          "targets": [],
+          "value": "Products"
+        },
+        {
+          "id": "c069",
+          "comment": "",
+          "command": "assert element present",
+          "target": "css=.inventory_list",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "t10-checkout-validation",
+      "name": "TC10 - Checkout form validation",
+      "commands": [
+        {
+          "id": "c070",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c071",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "standard_user"
+        },
+        {
+          "id": "c072",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "secret_sauce"
+        },
+        {
+          "id": "c073",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c074",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-sauce-labs-backpack",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c075",
+          "comment": "",
+          "command": "click",
+          "target": "css=.shopping_cart_link",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c076",
+          "comment": "",
+          "command": "click",
+          "target": "id=checkout",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c077",
+          "comment": "",
+          "command": "click",
+          "target": "id=continue",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c078",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=[data-test='error']",
+          "targets": [],
+          "value": "Error: First Name is required"
+        },
+        {
+          "id": "c079",
+          "comment": "",
+          "command": "type",
+          "target": "id=first-name",
+          "targets": [],
+          "value": "Alex"
+        },
+        {
+          "id": "c080",
+          "comment": "",
+          "command": "click",
+          "target": "id=continue",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c081",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=[data-test='error']",
+          "targets": [],
+          "value": "Error: Last Name is required"
+        },
+        {
+          "id": "c082",
+          "comment": "",
+          "command": "type",
+          "target": "id=last-name",
+          "targets": [],
+          "value": "Student"
+        },
+        {
+          "id": "c083",
+          "comment": "",
+          "command": "click",
+          "target": "id=continue",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c084",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=[data-test='error']",
+          "targets": [],
+          "value": "Error: Postal Code is required"
+        }
+      ]
+    },
+    {
+      "id": "t11-successful-checkout",
+      "name": "TC11 - Successful checkout",
+      "commands": [
+        {
+          "id": "c085",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c086",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "standard_user"
+        },
+        {
+          "id": "c087",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "secret_sauce"
+        },
+        {
+          "id": "c088",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c089",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-sauce-labs-backpack",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c090",
+          "comment": "",
+          "command": "click",
+          "target": "css=.shopping_cart_link",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c091",
+          "comment": "",
+          "command": "click",
+          "target": "id=checkout",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c092",
+          "comment": "",
+          "command": "type",
+          "target": "id=first-name",
+          "targets": [],
+          "value": "Alex"
+        },
+        {
+          "id": "c093",
+          "comment": "",
+          "command": "type",
+          "target": "id=last-name",
+          "targets": [],
+          "value": "Student"
+        },
+        {
+          "id": "c094",
+          "comment": "",
+          "command": "type",
+          "target": "id=postal-code",
+          "targets": [],
+          "value": "12345"
+        },
+        {
+          "id": "c095",
+          "comment": "",
+          "command": "click",
+          "target": "id=continue",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c096",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=.title",
+          "targets": [],
+          "value": "Checkout: Overview"
+        },
+        {
+          "id": "c097",
+          "comment": "",
+          "command": "assert element present",
+          "target": "css=.cart_item",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c098",
+          "comment": "",
+          "command": "click",
+          "target": "id=finish",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c099",
+          "comment": "",
+          "command": "assert text",
+          "target": "css=.complete-header",
+          "targets": [],
+          "value": "Thank you for your order!"
+        },
+        {
+          "id": "c100",
+          "comment": "",
+          "command": "assert element present",
+          "target": "css=.pony_express",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "t12-logout",
+      "name": "TC12 - Logout",
+      "commands": [
+        {
+          "id": "c101",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c102",
+          "comment": "",
+          "command": "type",
+          "target": "id=user-name",
+          "targets": [],
+          "value": "standard_user"
+        },
+        {
+          "id": "c103",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "secret_sauce"
+        },
+        {
+          "id": "c104",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c105",
+          "comment": "",
+          "command": "click",
+          "target": "id=react-burger-menu-btn",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c106",
+          "comment": "",
+          "command": "click",
+          "target": "id=logout_sidebar_link",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c107",
+          "comment": "",
+          "command": "assert element present",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c108",
+          "comment": "",
+          "command": "assert element not present",
+          "target": "css=.inventory_list",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "shopping-cart-suite",
+      "name": "Shopping Cart Automation Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300000,
+      "tests": [
+        "t01-valid-login",
+        "t02-invalid-login",
+        "t03-locked-out-login",
+        "t04-product-listing",
+        "t05-product-price-sorting",
+        "t06-add-products",
+        "t07-cart-item-count",
+        "t08-remove-cart-item",
+        "t09-continue-shopping",
+        "t10-checkout-validation",
+        "t11-successful-checkout",
+        "t12-logout"
+      ]
+    }
+  ],
+  "urls": [
+    "https://www.saucedemo.com/"
+  ],
+  "plugins": []
+}
